@@ -59,13 +59,15 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "Pretendard Variable",
+          "Pretendard",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          "Malgun Gothic",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
-          "Helvetica Neue",
-          "Ubuntu",
           "sans-serif",
         ],
       },

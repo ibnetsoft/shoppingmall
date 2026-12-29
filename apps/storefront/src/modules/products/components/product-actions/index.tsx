@@ -13,6 +13,8 @@ import { useParams, usePathname } from "next/navigation"
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
+import WishlistButton from "../wishlist-button"
+import { getProductPrice } from "@lib/util/get-product-price"
 import { useRouter } from "next/navigation"
 
 type ProductActionsProps = {
@@ -186,7 +188,7 @@ export default function ProductActions({
               className="text-small-regular text-ui-fg-subtle"
               data-testid="product-availability"
             >
-              {inStock ? "In stock" : "Out of stock"}
+              {inStock ? "재고 있음" : "품절"}
             </p>
           )}
 
@@ -205,11 +207,25 @@ export default function ProductActions({
             data-testid="add-product-button"
           >
             {!selectedVariant
-              ? "Select variant"
+              ? "옵션을 선택하세요"
               : !inStock || !isValidVariant
-              ? "Out of stock"
-              : "Add to cart"}
+              ? "품절"
+              : "장바구니 담기"}
           </Button>
+          <WishlistButton
+            variant="button"
+            item={{
+              id: product.id,
+              handle: product.handle,
+              title: product.title,
+              thumbnail: product.thumbnail,
+              priceLabel:
+                getProductPrice({ product, variantId: selectedVariant?.id })
+                  .variantPrice?.calculated_price ??
+                getProductPrice({ product }).cheapestPrice?.calculated_price ??
+                null,
+            }}
+          />
         </form>
         <MobileActions
           product={product}

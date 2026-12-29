@@ -17,6 +17,7 @@ const STORE_NAME = process.env.NEXT_PUBLIC_STORE_NAME || "Online Store"
 const SideMenuItems = [
   { label: "홈", href: "/", testId: "home-link" },
   { label: "스토어", href: "/store", testId: "store-link" },
+  { label: "찜한 상품", href: "/wishlist", testId: "wishlist-link" },
   { label: "계정", href: "/account", testId: "account-link" },
   { label: "장바구니", href: "/cart", testId: "cart-link" },
 ]
