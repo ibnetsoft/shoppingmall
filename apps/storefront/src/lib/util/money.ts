@@ -13,10 +13,13 @@ export const convertToLocale = ({
   currency_code,
   minimumFractionDigits,
   maximumFractionDigits,
-  locale = "en-US",
+  locale,
 }: ConvertToLocaleParams) => {
+  const resolvedLocale =
+    locale || (currency_code?.toLowerCase() === "krw" ? "ko-KR" : "en-US")
+
   return currency_code && !isEmpty(currency_code)
-    ? new Intl.NumberFormat(locale, {
+    ? new Intl.NumberFormat(resolvedLocale, {
         style: "currency",
         currency: currency_code,
         minimumFractionDigits,
